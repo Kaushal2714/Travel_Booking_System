@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="text-align: center; padding: 80px 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 20px; margin-bottom: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+    <h1 style="font-size: 3.5rem; margin-bottom: 20px; font-weight: 700;">✈️ Discover Amazing Destinations with Kaushal </h1>
+    <p style="font-size: 1.3rem; opacity: 0.95;">Book your dream vacation today and create unforgettable memories!!</p>
+</div>
+
+<h2 style="font-size: 2rem; margin-bottom: 30px; color: #333;">🌟 Featured Travel Packages</h2>
+<div class="grid">
+    {% for package in packages %}
+    <div class="card">
+        {% if package.image %}
+            <img src="{{ package.image.url }}" class="package-img" alt="{{ package.name }}">
+        {% else %}
+            {% if 'Bali' in package.name %}
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&h=300&fit=crop" class="package-img" alt="Bali Beach">
+            {% elif 'Paris' in package.name %}
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&h=300&fit=crop" class="package-img" alt="Paris Eiffel Tower">
+            {% elif 'Dubai' in package.name %}
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&h=300&fit=crop" class="package-img" alt="Dubai Skyline">
+            {% elif 'Maldives' in package.name %}
+                <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=500&h=300&fit=crop" class="package-img" alt="Maldives Beach">
+            {% elif 'Tokyo' in package.name or 'Japan' in package.name %}
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=500&h=300&fit=crop" class="package-img" alt="Tokyo City">
+            {% elif 'Swiss' in package.name or 'Switzerland' in package.name %}
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=500&h=300&fit=crop" class="package-img" alt="Swiss Alps">
+            {% else %}
+                <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=500&h=300&fit=crop" class="package-img" alt="{{ package.name }}">
+            {% endif %}
+        {% endif %}
+        <h3 style="margin: 15px 0; font-size: 1.5rem; color: #333;">{{ package.name }}</h3>
+        <p style="color: #666; margin: 10px 0;"><strong>📍</strong> {{ package.destination }}, {{ package.location }}</p>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0;">
+            <span class="badge badge-info">⏱️ {{ package.days }} Days</span>
+            {% if package.meals_included %}<span class="badge badge-success">🍽️ Meals</span>{% endif %}
+            {% if package.dinner_included %}<span class="badge badge-success">🍛 Dinner</span>{% endif %}
+        </div>
+        <p class="price-tag">₹{{ package.price }}</p>
+        <p style="color: #888; font-size: 0.9rem; margin: 10px 0;">{{ package.description|truncatewords:15 }}</p>
+        <a href="{% url 'package_detail' package.id %}" class="btn" style="width: 100%; text-align: center; margin-top: 10px;">View Details →</a>
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1/-1; text-align: center; padding: 60px;">
+        <h3 style="color: #666; margin-bottom: 20px;">No packages available yet</h3>
+        <p style="color: #999;">Please add packages from the admin panel</p>
+        <a href="/admin" class="btn" style="margin-top: 20px;">Go to Admin Panel</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

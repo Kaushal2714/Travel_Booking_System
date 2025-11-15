@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 style="font-size: 2rem; margin-bottom: 30px; color: #333;">📋 My Bookings</h2>
+{% if bookings %}
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table>
+        <thead>
+            <tr>
+                <th>🎫 Package</th>
+                <th>📍 Destination</th>
+                <th>📅 Travel Date</th>
+                <th>👥 Persons</th>
+                <th>💰 Total Price</th>
+                <th>🕒 Booked On</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td><strong>{{ booking.package.name }}</strong></td>
+                <td>{{ booking.package.destination }}, {{ booking.package.location }}</td>
+                <td>{{ booking.date|date:"F d, Y" }}</td>
+                <td>{{ booking.persons }}</td>
+                <td style="color: #667eea; font-weight: 600; font-size: 1.1rem;">₹{{ booking.total_price }}</td>
+                <td>{{ booking.created_at|date:"M d, Y" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div style="margin-top: 30px; text-align: center;">
+    <a href="/" class="btn">🔍 Browse More Packages</a>
+</div>
+{% else %}
+<div class="card" style="text-align: center; padding: 60px;">
+    <div style="font-size: 5rem; margin-bottom: 20px;">📭</div>
+    <h3 style="color: #666; margin-bottom: 15px;">No bookings yet</h3>
+    <p style="color: #999; margin-bottom: 30px;">Start exploring amazing destinations and book your dream vacation!</p>
+    <a href="/" class="btn" style="font-size: 1.1rem; padding: 15px 40px;">🌍 Browse Packages</a>
+</div>
+{% endif %}
+{% endblock %}
